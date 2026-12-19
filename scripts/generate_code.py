@@ -46,6 +46,11 @@ FILE_TEMPLATE = """
 ///     println!("{{}}", cwe.id())
 /// }}
 /// ```
+///
+/// The enum is marked `#[non_exhaustive]`: MITRE regularly adds new weaknesses to the list,
+/// and adding the corresponding variants is not considered a breaking change.
+/// Matches on `Cwe` outside of this crate therefore require a wildcard arm.
+#[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Cwe {{
     {variants}
